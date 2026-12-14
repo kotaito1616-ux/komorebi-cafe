@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>喫茶こもれび — 高田馬場の小さなカフェ</title>
+<meta name="description" content="架空のカフェ「喫茶こもれび」の1ページサイト。ポートフォリオ用デモ。">
+<style>
+  :root{--brown:#6b4a2f;--cream:#faf3e7;--accent:#c98a4b;--ink:#33302c;--line:#e5d9c5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.7}
+  a{color:inherit}
+  header{position:sticky;top:0;background:#fffdf8;border-bottom:1px solid var(--line);z-index:10}
+  .nav{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:700;font-size:1.2rem;color:var(--brown);text-decoration:none}
+  .nav-links{display:flex;gap:24px;list-style:none}
+  .nav-links a{text-decoration:none;font-size:.95rem}
+  .nav-links a:hover{color:var(--accent)}
+  .hamburger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:1.1rem;cursor:pointer}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px}
+  section{padding:56px 0 8px}
+  h2{font-size:1.5rem;color:var(--brown);margin-bottom:8px}
+  .sub{color:#777;margin-bottom:24px}
+  /* スライダー */
+  .slider{position:relative;overflow:hidden;border-radius:16px;background:var(--brown);color:#fff;min-height:280px}
+  .slide{display:none;padding:56px 32px}
+  .slide.active{display:block}
+  .slide h1{font-size:1.9rem;margin-bottom:12px}
+  .slide p{opacity:.92;max-width:560px}
+  .slide .tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:.8rem;margin-bottom:16px}
+  .slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:none;border-radius:50%;width:40px;height:40px;font-size:1.1rem;cursor:pointer}
+  .slider-btn.prev{left:12px}.slider-btn.next{right:12px}
+  .dots{text-align:center;margin-top:12px}
+  .dots button{width:10px;height:10px;border-radius:50%;border:none;background:#d8c9b2;margin:0 4px;cursor:pointer}
+  .dots button.active{background:var(--brown)}
+  /* メニュー */
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .menu-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+  .menu-card h3{margin-bottom:6px}
+  .price{color:var(--accent);font-weight:700}
+  /* FAQアコーディオン */
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+  .faq-q{width:100%;text-align:left;background:none;border:none;padding:16px 20px;font-size:1rem;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+  .faq-a{display:none;padding:0 20px 16px;color:#555}
+  .faq-item.open .faq-a{display:block}
+  /* フォーム */
+  form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:14px;max-width:560px}
+  label{font-weight:700;font-size:.9rem}
+  input,textarea{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;font:inherit;margin-top:4px}
+  input.invalid,textarea.invalid{border-color:#c0392b;background:#fdf2f2}
+  .error{color:#c0392b;font-size:.85rem;min-height:1.2em}
+  button.submit{background:var(--brown);color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:1rem;cursor:pointer;justify-self:start}
+  button.submit:hover{background:var(--accent)}
+  .success{display:none;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:16px;margin-top:16px}
+  footer{text-align:center;color:#888;font-size:.85rem;padding:32px 0}
+  @media(max-width:640px){
+    .hamburger{display:block}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fffdf8;flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line)}
+    .nav-links.open{display:flex}
+    .menu-grid{grid-template-columns:1fr}
+    .slide h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">☕ 喫茶こもれび</a>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">お店について</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ヒーロースライダー -->
+  <section style="padding-top:32px">
+    <div class="slider" id="slider">
+      <div class="slide active"><span class="tag">本日のおすすめ</span><h1>朝の光と、手焼きのパン。</h1><p>高田馬場の路地裏にある小さなカフェ。朝8時から、焼きたてのパンと丁寧に淹れたコーヒーをどうぞ。</p></div>
+      <div class="slide"><span class="tag">季節限定</span><h1>冬のいちごショコラパフェ</h1><p>旬のいちごと濃厚なチョコレートを重ねた、冬だけのパフェ。数量限定です。</p></div>
+      <div class="slide"><span class="tag">お知らせ</span><h1>Wi-Fi・電源あります</h1><p>平日の午前中は比較的空いています。読書や作業にもどうぞ。</p></div>
+      <button class="slider-btn prev" id="prevBtn" aria-label="前へ">‹</button>
+      <button class="slider-btn next" id="nextBtn" aria-label="次へ">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section id="about">
+    <h2>お店について</h2>
+    <p class="sub">架空のカフェです — ポートフォリオ用デモサイト</p>
+    <p>2019年にオープンした、席数18席の小さな喫茶店。コーヒーは自家焙煎、パンは毎朝店内で焼いています。ゆっくり過ごせる場所を目指しています。</p>
+  </section>
+
+  <section id="menu">
+    <h2>メニュー</h2>
+    <p class="sub">人気の3品</p>
+    <div class="menu-grid">
+      <div class="menu-card"><h3>こもれびブレンド</h3><p>ほろ苦く、後味すっきり。店の看板コーヒー。</p><p class="price">¥550</p></div>
+      <div class="menu-card"><h3>焼きたてクロワッサン</h3><p>外はサクッ、中はしっとり。朝の定番。</p><p class="price">¥320</p></div>
+      <div class="menu-card"><h3>冬のいちごショコラパフェ</h3><p>旬のいちごと濃厚なチョコレートを重ねた、冬だけのパフェ。</p><p class="price">¥980</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>よくある質問</h2>
+    <p class="sub">クリックで開きます（アコーディオン）</p>
+    <div class="faq-item"><button class="faq-q">予約はできますか？ <span>+</span></button><div class="faq-a">お席の予約は承っていません。ご来店順のご案内です。</div></div>
+    <div class="faq-item"><button class="faq-q">Wi-Fiはありますか？ <span>+</span></button><div class="faq-a">はい、店内Wi-Fiと電源席があります。パスワードはレジでお伝えします。</div></div>
+    <div class="faq-item"><button class="faq-q">テイクアウトはできますか？ <span>+</span></button><div class="faq-a">コーヒーとパンはテイクアウトできます。パフェは店内のみです。</div></div>
+  </section>
+
+  <section id="contact">
+    <h2>お問い合わせ</h2>
+    <p class="sub">入力チェック付きフォーム — 空欄や形式違いは送信前に知らせます</p>
+    <form id="contactForm" novalidate>
+      <div><label for="name">お名前</label><input id="name" type="text" placeholder="山田 太郎"><div class="error" id="nameError"></div></div>
+      <div><label for="email">メールアドレス</label><input id="email" type="email" placeholder="example@example.com"><div class="error" id="emailError"></div></div>
+      <div><label for="message">メッセージ</label><textarea id="message" rows="4" placeholder="ご質問やご感想をお書きください"></textarea><div class="error" id="messageError"></div></div>
+      <button class="submit" type="submit">送信する</button>
+    </form>
+    <div class="success" id="success">✅ 送信ありがとうございます！（デモのため実際には送信されません）</div>
+  </section>
+</main>
+<footer>© 2026 喫茶こもれび（架空の店舗・ポートフォリオ用デモ）</footer>
+
+<script>
+  // ハンバーガーメニュー
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // スライダー（自動切替 + 前後ボタン + ドット）
+  const slides = document.querySelectorAll('.slide');
+  const dotsBox = document.getElementById('dots');
+  let current = 0, timer;
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `スライド${i + 1}へ`);
+    b.addEventListener('click', () => { show(i); restart(); });
+    dotsBox.appendChild(b);
+  });
+  const dots = dotsBox.querySelectorAll('button');
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, j) => s.classList.toggle('active', j === current));
+    dots.forEach((d, j) => d.classList.toggle('active', j === current));
+  }
+  function restart() { clearInterval(timer); timer = setInterval(() => show(current + 1), 5000); }
+  document.getElementById('prevBtn').addEventListener('click', () => { show(current - 1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', () => { show(current + 1); restart(); });
+  show(0); restart();
+
+  // FAQアコーディオン
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // フォームの入力チェック
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const message = document.getElementById('message');
+    const setErr = (input, errEl, msg) => {
+      document.getElementById(errEl).textContent = msg;
+      input.classList.toggle('invalid', !!msg);
+      if (msg) ok = false;
+    };
+    setErr(name, 'nameError', name.value.trim() ? '' : 'お名前を入力してください');
+    setErr(email, 'emailError',
+      !email.value.trim() ? 'メールアドレスを入力してください'
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) ? 'メールアドレスの形式が正しくありません' : '');
+    setErr(message, 'messageError', message.value.trim().length >= 5 ? '' : 'メッセージを5文字以上入力してください');
+    if (ok) {
+      document.getElementById('success').style.display = 'block';
+      form.reset();
+    } else {
+      document.getElementById('success').style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
